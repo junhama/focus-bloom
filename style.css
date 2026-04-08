@@ -1,0 +1,345 @@
+/* Focus Bloom - 集中庭育成アプリ */
+
+:root {
+    --primary-pink: #FFB5D8;
+    --primary-blue: #B5E4FF;
+    --primary-mint: #B5FFD8;
+    --bg-color: #FFF5F8;
+    --card-bg: #FFFFFF;
+    --text-color: #4A4A4A;
+    --text-light: #888888;
+    --focus-color: #FF8AB3;
+    --break-color: #7DD3FC;
+    --border-radius: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+    background: linear-gradient(135deg, var(--bg-color) 0%, #E8F4FF 100%);
+    color: var(--text-color);
+    min-height: 100vh;
+    padding: 16px;
+}
+
+.container {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 24px 0;
+}
+
+header h1 {
+    font-size: 28px;
+    color: var(--text-color);
+    margin-bottom: 8px;
+}
+
+.tagline {
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+/* Sections */
+section {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+section h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+    color: var(--text-color);
+}
+
+/* Timer Section */
+.timer-section {
+    text-align: center;
+}
+
+.timer-display {
+    font-size: 64px;
+    font-weight: 200;
+    color: var(--focus-color);
+    margin: 24px 0;
+    font-family: 'SF Mono', monospace;
+    letter-spacing: 4px;
+    text-shadow: 2px 2px 8px rgba(255, 138, 179, 0.3);
+}
+
+.timer-display.break-mode {
+    color: var(--break-color);
+}
+
+.timer-status {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    padding: 8px 16px;
+    background: #f8f8f8;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+.timer-controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.2s;
+    padding: 14px 32px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-pink), var(--focus-color));
+    color: white;
+    box-shadow: 0 4px 16px rgba(255, 138, 179, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 138, 179, 0.5);
+}
+
+.btn-secondary {
+    background: #f0f0f0;
+    color: var(--text-color);
+}
+
+.btn-secondary:hover {
+    background: #e0e0e0;
+}
+
+.btn-secondary.small {
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Mode Selector */
+.mode-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mode-selector label {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #f8f8f8;
+}
+
+.mode-selector label:hover {
+    background: #f0f0f0;
+}
+
+.mode-selector input[type="radio"] {
+    margin-right: 12px;
+}
+
+/* Garden Section */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--focus-color);
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.garden {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 12px;
+    padding: 20px;
+    background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+    border-radius: var(--border-radius);
+    min-height: 200px;
+}
+
+.garden-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--text-light);
+    padding: 40px 0;
+}
+
+.flower {
+    font-size: 40px;
+    text-align: center;
+    animation: bloom 0.5s ease-out;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.flower:hover {
+    transform: scale(1.2);
+}
+
+@keyframes bloom {
+    0% { transform: scale(0) rotate(-10deg); }
+    70% { transform: scale(1.1) rotate(5deg); }
+    100% { transform: scale(1) rotate(0); }
+}
+
+/* Collection Section */
+.collection {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+}
+
+.collection-item {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f8f8;
+    border-radius: 12px;
+    transition: all 0.2s;
+}
+
+.collection-item.unlocked {
+    background: linear-gradient(135deg, var(--primary-pink), var(--primary-mint));
+}
+
+.collection-item.locked {
+    filter: grayscale(1);
+    opacity: 0.5;
+}
+
+.flower-icon {
+    font-size: 32px;
+}
+
+.unlock-at {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    font-size: 10px;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    max-width: 90%;
+    animation: slideUp 0.3s ease;
+}
+
+.modal-icon {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.modal h3 {
+    margin-bottom: 12px;
+    color: var(--text-color);
+}
+
+.modal p {
+    color: var(--text-light);
+    margin-bottom: 24px;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Donate Section */
+.donate-section {
+    text-align: center;
+}
+
+.donate-section p {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 12px;
+}
+
+.btn-donate {
+    display: inline-block;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #FF6B35, #FF8C42);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+
+.btn-donate:hover {
+    transform: translateY(-2px);
+}

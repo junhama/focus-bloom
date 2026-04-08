@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Bloom - 集中して庭を育てよう</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FFB5D8">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌸 Focus Bloom</h1>
+            <p class="tagline">集中して美しい庭を作ろう</p>
+        </header>
+
+        <section class="timer-section">
+            <div class="timer-display">
+                <span id="time-display">25:00</span>
+            </div>
+            <div class="timer-status" id="timer-status">集中モード</div>
+            <div class="timer-controls">
+                <button id="start-btn" class="btn-primary">開始</button>
+                <button id="pause-btn" class="btn-secondary hidden">一時停止</button>
+                <button id="reset-btn" class="btn-secondary small">リセット</button>
+            </div>
+            <div class="mode-selector">
+                <label>
+                    <input type="radio" name="mode" value="pomodoro" checked>
+                    <span>ポモドーロ (25/5)</span>
+                </label>
+                <label>
+                    <input type="radio" name="mode" value="long">
+                    <span>ロング (50/10)</span>
+                </label>
+                <label>
+                    <input type="radio" name="mode" value="whisper">
+                    <span>ウィスパー</span>
+                </label>
+            </div>
+        </section>
+
+        <section class="garden-section">
+            <h2>あなたの庭</h2>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="session-count">0</span>
+                    <span class="stat-label">完了セッション</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="flower-count">0</span>
+                    <span class="stat-label">咲いた花</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="current-streak">0</span>
+                    <span class="stat-label">連続日数</span>
+                </div>
+            </div>
+            <div id="garden" class="garden">
+                <p class="garden-empty">まだ花が咲いていません<br>最初のセッションを完了させましょう 🌱</p>
+            </div>
+        </section>
+
+        <section class="collection-section">
+            <h2>花集め</h2>
+            <div id="collection" class="collection">
+                <div class="collection-item locked" data-flower="tulip" title="チューリップ - 5セッションで解放">
+                    <span class="flower-icon">🌷</span>
+                    <span class="unlock-at">5</span>
+                </div>
+                <div class="collection-item locked" data-flower="rose" title="バラ - 10セッションで解放">
+                    <span class="flower-icon">🌹</span>
+                    <span class="unlock-at">10</span>
+                </div>
+                <div class="collection-item locked" data-flower="sunflower" title="ひまわり - 20セッションで解放">
+                    <span class="flower-icon">🌻</span>
+                    <span class="unlock-at">20</span>
+                </div>
+                <div class="collection-item locked" data-flower="cherry" title="桜 - 30セッションで解放">
+                    <span class="flower-icon">🌸</span>
+                    <span class="unlock-at">30</span>
+                </div>
+                <div class="collection-item locked" data-flower="hibiscus" title="ハイビスカス - 50セッションで解放">
+                    <span class="flower-icon">🌺</span>
+                    <span class="unlock-at">50</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="donate-section">
+            <p>このアプリが気に入りましたか？</p>
+            <a href="https://www.buymeacoffee.com/" target="_blank" class="btn-donate">☕ Buy Me a Coffee</a>
+        </section>
+    </div>
+
+    <div id="bloom-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="modal-icon">🌸</span>
+            <h3>新しい花が咲きました！</h3>
+            <p>セッションが完了しました。<br>庭にもう1つ花が咲きましたね。</p>
+            <button id="close-modal" class="btn-primary">続ける</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
